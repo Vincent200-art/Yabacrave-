@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YabaCrave</title>
+<style>
+:root{--g:#14543d;--gt:#fff;--bg:#f5f6f1;--card:#fff;--ink:#17251e;--mut:#718078;--line:#e2e7e1;--soft:#edf3ef;--food:#f3ead8;--toast:#17251e;--danger:#b3261e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g:#3fbf8a;--gt:#0b1a13;--bg:#0c1210;--card:#131c18;--ink:#eaf1ed;--mut:#93a39a;--line:#26332d;--soft:#1b2823;--food:#2a2a22;--toast:#eaf1ed;--danger:#ff8a80;color-scheme:dark}}
+:root[data-theme="dark"]{--g:#3fbf8a;--gt:#0b1a13;--bg:#0c1210;--card:#131c18;--ink:#eaf1ed;--mut:#93a39a;--line:#26332d;--soft:#1b2823;--food:#2a2a22;--toast:#eaf1ed;--danger:#ff8a80;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.app{max-width:480px;min-height:100vh;margin:auto;background:var(--card);position:relative;padding-bottom:84px}
+header{height:62px;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);z-index:3}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+.brand{font-size:21px;font-weight:800;color:var(--g);letter-spacing:-.3px}
+.hbtns{display:flex;gap:8px}
+.ibtn{position:relative;width:40px;height:40px;border:0;border-radius:13px;background:var(--soft);color:var(--g);font-size:20px}
+.ibtn[disabled]{opacity:.35;cursor:default}
+.badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--g);color:var(--gt);font-size:11px;font-weight:700;display:none;align-items:center;justify-content:center;padding:0 4px}
+main{padding:18px}
+.eyebrow{color:var(--g);font-weight:700;font-size:12px;letter-spacing:1px}
+.hero{background:var(--g);color:var(--gt);padding:22px;border-radius:22px;margin:8px 0 18px}
+.hero h1{font-size:27px;margin:6px 0;line-height:1.15}.hero p{opacity:.85;margin:0}
+h2{margin:14px 0 8px}
+.search{width:100%;padding:13px;border:1px solid var(--line);border-radius:13px;margin:0 0 14px;background:var(--card)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:3px 0 14px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.cat{border:1px solid var(--line);background:var(--card);padding:9px 14px;border-radius:20px;white-space:nowrap}
+.cat.active{background:var(--g);color:var(--gt);border-color:var(--g)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.meal{border:1px solid var(--line);border-radius:17px;padding:10px;position:relative;cursor:pointer;display:flex;flex-direction:column}
+.food{height:105px;border-radius:12px;background:var(--food);display:grid;place-items:center;font-size:48px}
+.meal h3{font-size:15px;margin:10px 0 3px}
+.muted{color:var(--mut);font-size:12px}
+.price{font-weight:700;color:var(--g);margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between}
+.add{border:0;border-radius:9px;background:var(--g);color:var(--gt);width:34px;height:32px;font-size:18px;font-weight:700}
+.heart{position:absolute;right:16px;top:16px;border:0;border-radius:50%;background:var(--card);width:32px;height:32px;font-size:16px;color:var(--danger)}
+.page{display:none}.page.active{display:block}
+.panel{border:1px solid var(--line);padding:15px;border-radius:16px;margin:12px 0;background:var(--card)}
+.row{display:flex;align-items:center;gap:12px}
+.grow{flex:1;min-width:0}
+.primary{width:100%;padding:14px;border:0;border-radius:13px;background:var(--g);color:var(--gt);font-weight:700;margin-top:12px}
+.ghost{width:100%;padding:12px;border:1px solid var(--line);border-radius:13px;background:none;margin-top:10px}
+.qty{display:flex;align-items:center;gap:8px;margin-top:6px}
+.qty button{width:28px;height:28px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);font-weight:700}
+.qty b{min-width:18px;text-align:center}
+.rm{border:0;background:none;color:var(--danger);font-size:12px;padding:6px}
+.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;margin-top:8px;background:var(--card)}
+.sum{display:flex;justify-content:space-between;margin:4px 0}.sum.t{font-size:17px;font-weight:700;border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:flex;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+.bottom button{border:0;background:none;color:var(--mut);font-size:12px;padding:4px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+.bottom button span{font-size:19px;line-height:1}
+.bottom button.active{color:var(--g);font-weight:700}
+#toast{position:fixed;bottom:calc(88px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--toast);color:var(--card);padding:10px 16px;border-radius:20px;display:none;z-index:11;max-width:90%;text-align:center}
+.empty{text-align:center;color:var(--mut);padding:26px 0}
+.tag{display:inline-block;background:var(--soft);color:var(--g);border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700}
+.big{font-size:64px;text-align:center;background:var(--food);border-radius:16px;padding:22px 0;margin-bottom:12px}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="row"><button class="ibtn" id="backBtn" aria-label="Back" disabled>←</button><div class="brand">YabaCrave</div></div>
+  <div class="hbtns"><button class="ibtn" id="cartBtn" aria-label="Open cart">🛒<span class="badge" id="badge">0</span></button></div>
+</header>
+<main>
+<section id="home" class="page active">
+  <div class="eyebrow">GOOD FOOD, GOOD MOOD</div>
+  <div class="hero"><h1>What are you craving?</h1><p>Fresh local meals, delivered with care.</p></div>
+  <input id="search" class="search" type="search" placeholder="Search meals…" aria-label="Search meals">
+  <div class="cats" id="cats"></div>
+  <h2>Popular meals</h2>
+  <div class="grid" id="meals"></div>
+</section>
+
+<section id="detail" class="page">
+  <div class="eyebrow">MEAL DETAILS</div>
+  <div class="panel">
+    <div class="big" id="dfood"></div>
+    <div class="row"><h2 class="grow" id="dname" style="margin:0"></h2><button class="heart" id="dfav" style="position:static" aria-label="Favourite"></button></div>
+    <p><span class="tag" id="dcat"></span></p>
+    <p class="muted" id="ddesc" style="font-size:14px"></p>
+    <h3 class="price" id="dprice" style="margin:0"></h3>
+    <button class="primary" id="dadd">Add to cart</button>
+  </div>
+</section>
+
+<section id="cart" class="page">
+  <div class="eyebrow">YOUR ORDER</div>
+  <h2>Shopping cart</h2>
+  <div id="cartItems"></div>
+  <div id="checkout">
+    <div class="panel">
+      <div class="sum"><span>Subtotal</span><span id="sub">₦0</span></div>
+      <div class="sum"><span>Delivery</span><span id="del">₦0</span></div>
+      <div class="sum t"><span>Total</span><span id="total">₦0</span></div>
+    </div>
+    <input class="field" id="cname" placeholder="Your name" autocomplete="name">
+    <input class="field" id="caddr" placeholder="Delivery address" autocomplete="street-address">
+    <input class="field" id="cphone" type="tel" placeholder="Phone number" autocomplete="tel">
+    <button class="primary" id="placeBtn">Place order</button>
+  </div>
+</section>
+
+<section id="orders" class="page">
+  <div class="eyebrow">ORDER HISTORY</div>
+  <h2>My orders</h2>
+  <div id="orderList"></div>
+</section>
+
+<section id="profile" class="page">
+  <div class="eyebrow">YOUR ACCOUNT</div>
+  <h2>Profile</h2>
+  <div class="panel"><h3 style="margin:0 0 4px">Welcome to YabaCrave</h3><p class="muted" style="margin:0">Manage your favourites and orders here.</p></div>
+  <div class="panel row"><span class="grow">Orders placed</span><b id="ordCount">0</b></div>
+  <h2>Saved favourites</h2>
+  <div class="grid" id="favGrid"></div>
+  <button class="ghost" id="clearBtn">Clear saved data</button>
+</section>
+</main>
+
+<nav class="bottom" aria-label="Main">
+  <button data-page="home" class="active"><span>⌂</span>Home</button>
+  <button data-page="cart"><span>🛒</span>Cart</button>
+  <button data-page="orders"><span>◷</span>Orders</button>
+  <button data-page="profile"><span>♙</span>Profile</button>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+const meals=[
+{id:1,n:'Jollof Rice',p:2500,e:'🍚',c:'Rice',d:'Smoky party jollof served with fried plantain.'},
+{id:2,n:'Egusi Soup',p:3000,e:'🥘',c:'Soups',d:'Rich egusi soup with assorted meat and vegetables.'},
+{id:3,n:'Grilled Chicken',p:4200,e:'🍗',c:'Grills',d:'Well-seasoned chicken grilled to perfection.'},
+{id:4,n:'Pounded Yam',p:1800,e:'🥣',c:'Swallow',d:'Soft, smooth pounded yam, perfect with any soup.'},
+{id:5,n:'Meat Pie',p:900,e:'🥟',c:'Snacks',d:'Golden flaky pastry with a savoury filling.'},
+{id:6,n:'Fried Rice',p:2700,e:'🍛',c:'Rice',d:'Colourful fried rice with mixed vegetables.'},
+{id:7,n:'Pepper Soup',p:2200,e:'🍲',c:'Soups',d:'Hot, spicy pepper soup with tender fish.'},
+{id:8,n:'Suya',p:3500,e:'🍢',c:'Grills',d:'Spicy skewered beef with yaji and onions.'}];
+const CATS=['All','Rice','Soups','Swallow','Grills','Snacks'];
+const DELIVERY=500;
+const $=s=>document.querySelector(s);
+const money=n=>'₦'+n.toLocaleString('en-NG');
+const find=id=>meals.find(m=>m.id===id);
+
+let page='home',trail=[],detailId=1,category='All',cart=[],favs=[],orders=[],profile={};
+
+/* storage (safe) */
+function load(){try{const d=JSON.parse(localStorage.getItem('yabacrave')||'{}');cart=d.cart||[];favs=d.favs||[];orders=d.orders||[];profile=d.profile||{}}catch(e){}}
+function save(){try{localStorage.setItem('yabacrave',JSON.stringify({cart,favs,orders,profile}))}catch(e){}}
+
+/* navigation */
+const PAGES=['home','detail','cart','orders','profile'];
+function show(p,push){
+  if(push&&p!==page)trail.push(page);
+  page=p;
+  document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));
+  document.querySelectorAll('.bottom button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));
+  $('#backBtn').disabled=!trail.length;
+  if(p==='cart')drawCart();
+  if(p==='orders')drawOrders();
+  if(p==='profile')drawProfile();
+  window.scrollTo(0,0);
+  try{if(p!=='detail'&&location.hash!=='#'+p)history.replaceState(null,'','#'+p)}catch(e){}
+}
+function go(p){show(p,true)}
+function tab(p){trail=[];show(p,false)}
+function back(){if(trail.length)show(trail.pop(),false)}
+
+function toast(t){const x=$('#toast');x.textContent=t;x.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>x.style.display='none',1600)}
+
+/* meals */
+function renderCats(){$('#cats').innerHTML=CATS.map(c=>`<button class="cat ${c===category?'active':''}" data-cat="${c}">${c}</button>`).join('')}
+function card(m){return `<article class="meal" data-id="${m.id}"><button class="heart" data-fav="${m.id}" aria-label="Favourite ${m.n}">${favs.includes(m.id)?'♥':'♡'}</button><div class="food">${m.e}</div><h3>${m.n}</h3><span class="muted">${m.c}</span><div class="price">${money(m.p)} <button class="add" data-add="${m.id}" aria-label="Add ${m.n} to cart">+</button></div></article>`}
+function renderMeals(){
+  const q=$('#search').value.trim().toLowerCase();
+  const list=meals.filter(m=>(category==='All'||m.c===category)&&(m.n.toLowerCase().includes(q)||m.c.toLowerCase().includes(q)));
+  $('#meals').innerHTML=list.map(card).join('')||'<p class="empty" style="grid-column:1/-1">No meals found.</p>';
+}
+function openDetail(id){
+  detailId=id;const m=find(id);
+  $('#dfood').textContent=m.e;$('#dname').textContent=m.n;$('#dcat').textContent=m.c;$('#ddesc').textContent=m.d;$('#dprice').textContent=money(m.p);
+  $('#dfav').textContent=favs.includes(id)?'♥':'♡';
+  go('detail');
+}
+function toggleFav(id){
+  const i=favs.indexOf(id);i>=0?favs.splice(i,1):favs.push(id);save();
+  renderMeals();if(page==='detail')$('#dfav').textContent=favs.includes(id)?'♥':'♡';if(page==='profile')drawProfile();
+  toast(i>=0?'Removed from favourites':'Added to favourites');
+}
+
+/* cart */
+function add(id){const x=cart.find(c=>c.id===id);x?x.q++:cart.push({id,q:1});save();updateBadge();if(page==='cart')drawCart();toast(find(id).n+' added to cart')}
+function setQty(id,d){const x=cart.find(c=>c.id===id);if(!x)return;x.q+=d;if(x.q<=0)cart=cart.filter(c=>c.id!==id);save();drawCart()}
+function removeItem(id){cart=cart.filter(c=>c.id!==id);save();drawCart();toast('Item removed')}
+function updateBadge(){const n=cart.reduce((s,c)=>s+c.q,0);const b=$('#badge');b.textContent=n;b.style.display=n?'flex':'none'}
+function subtotal(){return cart.reduce((s,c)=>s+find(c.id).p*c.q,0)}
+function drawCart(){
+  const el=$('#cartItems');
+  el.innerHTML=cart.map(c=>{const m=find(c.id);return `<div class="panel row" data-id="${c.id}"><span style="font-size:30px">${m.e}</span><div class="grow"><b>${m.n}</b><div class="muted">${money(m.p)} each</div><div class="qty"><button data-q="-1" aria-label="Decrease">−</button><b>${c.q}</b><button data-q="1" aria-label="Increase">+</button></div></div><div style="text-align:right"><b>${money(m.p*c.q)}</b><br><button class="rm" data-rm="1">Remove</button></div></div>`}).join('')||'<p class="empty">Your cart is empty.<br>Pick something tasty from Home.</p>';
+  const s=subtotal(),d=cart.length?DELIVERY:0;
+  $('#sub').textContent=money(s);$('#del').textContent=money(d);$('#total').textContent=money(s+d);
+  $('#checkout').style.display=cart.length?'block':'none';
+  $('#cname').value=$('#cname').value||profile.name||'';$('#caddr').value=$('#caddr').value||profile.addr||'';$('#cphone').value=$('#cphone').value||profile.phone||'';
+  updateBadge();
+}
+function placeOrder(){
+  if(!cart.length)return toast('Your cart is empty');
+  const name=$('#cname').value.trim(),addr=$('#caddr').value.trim(),phone=$('#cphone').value.trim();
+  if(!name||!addr||!phone)return toast('Please add name, address and phone');
+  profile={name,addr,phone};
+  const s=subtotal();
+  const o={id:'YC-'+(2000+Math.floor(Math.random()*7999)),date:new Date().toISOString(),items:cart.map(c=>({n:find(c.id).n,e:find(c.id).e,q:c.q,p:find(c.id).p})),total:s+DELIVERY,name,addr};
+  orders.unshift(o);cart=[];save();updateBadge();
+  trail=[];show('orders',false);toast('Order placed');
+}
+function drawOrders(){
+  $('#orderList').innerHTML=orders.map(o=>`<div class="panel"><div class="row"><b class="grow">${o.id}</b><span class="tag">Preparing</span></div><div class="muted" style="margin:4px 0 8px">${new Date(o.date).toLocaleString('en-NG',{dateStyle:'medium',timeStyle:'short'})}</div>${o.items.map(i=>`<div class="row" style="margin:2px 0"><span class="grow">${i.e} ${esc(i.n)} × ${i.q}</span><span>${money(i.p*i.q)}</span></div>`).join('')}<div class="sum t"><span>Total</span><span>${money(o.total)}</span></div><div class="muted">Deliver to: ${esc(o.addr)}</div></div>`).join('')||'<p class="empty">No orders yet.</p>';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function drawProfile(){
+  $('#ordCount').textContent=orders.length;
+  $('#favGrid').innerHTML=favs.map(id=>card(find(id))).join('')||'<p class="empty" style="grid-column:1/-1">No favourites yet. Tap ♡ on any meal.</p>';
+}
+
+/* events */
+document.addEventListener('click',e=>{
+  const t=e.target;
+  let b;
+  if(b=t.closest('[data-fav]'))return e.stopPropagation(),toggleFav(+b.dataset.fav);
+  if(b=t.closest('[data-add]'))return e.stopPropagation(),add(+b.dataset.add);
+  if(b=t.closest('.meal'))return openDetail(+b.dataset.id);
+  if(b=t.closest('[data-cat]')){category=b.dataset.cat;renderCats();renderMeals();return}
+  if(b=t.closest('.bottom button'))return tab(b.dataset.page);
+  if(b=t.closest('#cartItems [data-q]')){return setQty(+t.closest('[data-id]').dataset.id,+b.dataset.q)}
+  if(b=t.closest('#cartItems [data-rm]'))return removeItem(+t.closest('[data-id]').dataset.id);
+});
+$('#backBtn').onclick=back;
+$('#cartBtn').onclick=()=>go('cart');
+$('#search').oninput=renderMeals;
+$('#dadd').onclick=()=>add(detailId);
+$('#dfav').onclick=()=>toggleFav(detailId);
+$('#placeBtn').onclick=placeOrder;
+$('#clearBtn').onclick=()=>{if($('#clearBtn').dataset.sure){cart=[];favs=[];orders=[];profile={};save();delete $('#clearBtn').dataset.sure;$('#clearBtn').textContent='Clear saved data';renderMeals();updateBadge();drawProfile();toast('Data cleared')}else{$('#clearBtn').dataset.sure=1;$('#clearBtn').textContent='Tap again to confirm';setTimeout(()=>{delete $('#clearBtn').dataset.sure;$('#clearBtn').textContent='Clear saved data'},3000)}};
+window.addEventListener('hashchange',()=>{const p=location.hash.slice(1);if(PAGES.includes(p)&&p!=='detail'&&p!==page){trail=[];show(p,false)}});
+
+/* swipe left on a cart item to remove; swipe right anywhere to go back */
+let sx=0,sy=0;
+document.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+  if(Math.abs(dx)<90||Math.abs(dx)<Math.abs(dy)*1.5)return;
+  if(e.target.closest('.cats'))return;
+  const item=e.target.closest('#cartItems [data-id]');
+  if(item&&dx<0)return removeItem(+item.dataset.id);
+  if(dx>0&&sx<60)back();
+},{passive:true});
+
+load();renderCats();renderMeals();updateBadge();
+{const p=location.hash.slice(1);if(['cart','orders','profile'].includes(p))show(p,false)}
+</script>
+</body>
+</html>
